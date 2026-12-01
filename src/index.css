@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --espresso: #16110E;
+  --roast: #2B1E17;
+  --crema: #F3ECE2;
+  --paper: #FAF7F2;
+  --bean: #8A5A3B;
+  --ember: #C8642B;
+  --stone: #9C9189;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --hairline-dark: rgba(156, 145, 137, 0.28);
+  --hairline-light: rgba(156, 145, 137, 0.32);
+}
+
+@layer base {
+  html {
+    background-color: var(--espresso);
+    color: var(--espresso);
+    font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--crema);
+    color: var(--espresso);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    outline: 2px solid var(--ember);
+    outline-offset: 3px;
+  }
+
+  /* Serif optical sizing for editorial Fraunces headings */
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  }
+}
+
+/* Lenis smooth scroll base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Editorial small uppercase label */
+.label-editorial {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Thin 1px hairlines */
+.hairline-t {
+  border-top: 1px solid rgba(156, 145, 137, 0.3);
+}
+.hairline-b {
+  border-bottom: 1px solid rgba(156, 145, 137, 0.3);
+}
+.hairline-l {
+  border-left: 1px solid rgba(156, 145, 137, 0.3);
+}
+.hairline-r {
+  border-right: 1px solid rgba(156, 145, 137, 0.3);
+}
+.hairline-all {
+  border: 1px solid rgba(156, 145, 137, 0.3);
+}
+
+/* Subtle film-grain noise overlay for dark sections (2.5% opacity) */
+.film-grain {
+  position: relative;
+}
+.film-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Consistent warm film color grading across photography */
+.photo-grade {
+  filter: sepia(0.08) contrast(1.04) saturate(0.95) brightness(0.98);
+}
+
+.photo-grade-dark {
+  filter: sepia(0.12) contrast(1.06) saturate(0.92) brightness(0.9);
+}
+
+/* Editorial underline draw left -> right */
+.editorial-underline {
+  position: relative;
+  display: inline-block;
+}
+.editorial-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.65s var(--ease-editorial);
+}
+.editorial-underline:hover::after,
+.editorial-underline:focus-visible::after,
+.group:hover .editorial-underline::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Always-visible underline that retracts & redraws on hover */
+.editorial-underline-static {
+  position: relative;
+  display: inline-block;
+}
+.editorial-underline-static::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease-editorial);
+}
+.editorial-underline-static:hover::after {
+  transform: scaleX(0);
+  transform-origin: right center;
+}
+
+/* Outlined giant display serif for Origins */
+.text-outline-crema {
+  -webkit-text-stroke: 1px rgba(243, 236, 226, 0.45);
+  color: transparent;
+}
+
+/* Hero subtle Ken Burns motion */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.hero-ken-burns {
+  animation: kenBurnsSlow 22s ease-out forwards;
+}
+
+/* Scroll cue vertical line animation */
+@keyframes scrollLinePulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-line-anim {
+  animation: scrollLinePulse 2.4s var(--ease-editorial) infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide native cursor on desktop when custom cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-ken-burns {
+    animation: none !important;
+    transform: none !important;
+  }
+}
