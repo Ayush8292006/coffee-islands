@@ -2,7 +2,8 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CAFES, CAFE_CITIES } from '../data/cafes';
-import { SplitLines, EDITORIAL_EASE } from '../components/SplitText';
+import { EDITORIAL_EASE } from '../components/SplitText';
+import { RevealUp } from '../components/ScrollReveal';
 import { DiagonalArrow, HairlineArrow } from '../assets/CoffeeAssets';
 import { useCursor } from '../context/CursorContext';
 
@@ -32,31 +33,21 @@ export function CafesSection() {
   return (
     <section
       id="cafes"
-      className="bg-crema text-espresso py-20 sm:py-28 lg:py-36"
+      className="bg-crema text-espresso py-20 sm:py-28"
     >
       <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Header + City Filter Chips */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 sm:pb-14 hairline-b">
+        <RevealUp className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-espresso/[0.08]">
           <div>
-            <p className="label-editorial text-bean mb-4">
-              06 — FIND YOUR ISLAND
-            </p>
-            <SplitLines
-              as="h2"
-              className="font-serif font-light text-[clamp(34px,5.2vw,72px)] leading-[1.02] tracking-[-0.02em]"
-              lines={[
-                'Eight Cafés,',
-                <>
-                  Three <span className="italic">Cities.</span>
-                </>,
-              ]}
-            />
+            <p className="label-editorial text-bean mb-3">FIND YOUR ISLAND</p>
+            <h2 className="font-sans font-semibold text-[clamp(30px,4.2vw,50px)] leading-[1.06] tracking-[-0.03em] text-espresso">
+              Eight Cafés Across India.
+            </h2>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter cafes by city"
-            className="flex flex-wrap items-center gap-2.5"
+            className="w-full lg:w-auto min-w-0 flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 p-1.5 rounded-full bg-paper border border-espresso/[0.06]"
           >
             {CAFE_CITIES.map((c) => {
               const active = city === c;
@@ -69,10 +60,10 @@ export function CafesSection() {
                   onClick={() => handleCityChange(c)}
                   onMouseEnter={() => setCursorMode('pointer')}
                   onMouseLeave={resetCursor}
-                  className={`min-h-[42px] px-4 py-2 rounded-[3px] label-editorial text-[11px] transition-colors duration-300 ${
+                  className={`shrink-0 whitespace-nowrap min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                     active
-                      ? 'bg-espresso text-crema border border-espresso'
-                      : 'bg-transparent text-espresso/80 border border-stone/40 hover:border-espresso'
+                      ? 'bg-roast text-white shadow-sm'
+                      : 'text-espresso/70 hover:text-espresso'
                   }`}
                 >
                   {c}
@@ -80,12 +71,11 @@ export function CafesSection() {
               );
             })}
           </div>
-        </div>
+        </RevealUp>
 
-        {/* Desktop Split: Left Café List + Right Crossfade Photo */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-12 pt-10 items-start">
-          {/* Café List */}
-          <div className="lg:col-span-6 divide-y divide-stone/30 hairline-b">
+        {/* Desktop Split */}
+        <div className="hidden lg:grid lg:grid-cols-12 gap-10 pt-10 items-start">
+          <div className="lg:col-span-6 space-y-2.5">
             {filteredCafes.map((cafe, idx) => {
               const isSelected = activeCafe?.id === cafe.id;
               return (
@@ -97,32 +87,30 @@ export function CafesSection() {
                   }}
                   onMouseLeave={resetCursor}
                   onClick={() => setSelectedId(cafe.id)}
-                  className={`group py-5 px-3 -mx-3 transition-colors duration-300 cursor-pointer flex items-start justify-between gap-4 ${
-                    isSelected ? 'bg-paper/80' : 'hover:bg-paper/45'
+                  className={`group p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex items-start justify-between gap-4 ${
+                    isSelected
+                      ? 'bg-white border-roast/30 shadow-card'
+                      : 'bg-white/60 border-espresso/[0.06] hover:bg-white'
                   }`}
                 >
                   <div className="flex items-baseline gap-4 min-w-0">
                     <span
-                      className={`label-editorial text-[10px] shrink-0 transition-colors ${
-                        isSelected ? 'text-ember' : 'text-stone'
+                      className={`text-xs font-semibold shrink-0 ${
+                        isSelected ? 'text-roast' : 'text-stone'
                       }`}
                     >
                       0{idx + 1}
                     </span>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-3">
-                        <h3
-                          className={`font-serif text-2xl font-light transition-colors ${
-                            isSelected ? 'text-espresso' : 'text-espresso/75'
-                          }`}
-                        >
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <h3 className="text-base font-semibold tracking-[-0.015em] text-espresso">
                           {cafe.name}
                         </h3>
-                        <span className="label-editorial text-[10px] text-bean">
+                        <span className="px-2.5 py-0.5 rounded-full bg-paper text-[10px] font-semibold uppercase tracking-wider text-bean">
                           {cafe.city}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm text-espresso/65 mt-1 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
                         {cafe.address}
                       </p>
                     </div>
@@ -133,9 +121,9 @@ export function CafesSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="shrink-0 inline-flex items-center gap-1 label-editorial text-[10px] text-espresso hover:text-ember editorial-underline mt-1.5"
+                    className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-roast hover:text-espresso editorial-underline mt-1"
                   >
-                    <span>Get Directions</span>
+                    <span>Directions</span>
                     <DiagonalArrow className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -143,17 +131,16 @@ export function CafesSection() {
             })}
           </div>
 
-          {/* Right Sticky Crossfade Café Photo */}
           <div className="lg:col-span-6 lg:sticky lg:top-28">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-roast/15 hairline-all">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-paper border border-espresso/[0.08] shadow-card">
               <AnimatePresence mode="wait">
                 {activeCafe && (
                   <motion.div
                     key={activeCafe.id}
                     initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
                     className="absolute inset-0"
                   >
                     <img
@@ -164,14 +151,14 @@ export function CafesSection() {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-[#141210]/85 via-transparent to-transparent"
                     />
-                    <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-crema">
+                    <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-white">
                       <div>
-                        <p className="label-editorial text-[10px] text-crema/75">
+                        <p className="text-[11px] font-semibold uppercase tracking-widest text-gold">
                           {activeCafe.city} · {activeCafe.hours}
                         </p>
-                        <p className="font-serif text-3xl font-light mt-1">
+                        <p className="text-2xl font-semibold tracking-[-0.02em] mt-1">
                           {activeCafe.name}
                         </p>
                       </div>
@@ -179,7 +166,7 @@ export function CafesSection() {
                         href={activeCafe.mapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="shrink-0 px-4 py-2.5 bg-ember text-paper rounded-[3px] label-editorial text-[10px] hover:bg-espresso transition-colors"
+                        className="shrink-0 px-4 py-2.5 bg-white text-espresso hover:bg-gold rounded-full text-xs font-semibold transition-colors"
                       >
                         Directions →
                       </a>
@@ -191,27 +178,32 @@ export function CafesSection() {
 
             <div className="mt-5 flex items-center justify-between">
               <p className="text-xs text-stone">
-                Hover or select a café to preview the space.
+                Select any café to preview location details.
               </p>
               <Link
                 to="/cafes"
-                className="group inline-flex items-center gap-2 label-editorial text-[11px] text-espresso hover:text-ember"
+                className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-roast hover:text-espresso"
               >
-                <span className="editorial-underline">Full Cafés Directory &amp; Maps</span>
+                <span className="editorial-underline">Full Directory &amp; Maps</span>
                 <HairlineArrow className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Mobile & Tablet (< lg): Stacked Cards with Photo on Top */}
-        <div className="lg:hidden mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {filteredCafes.map((cafe) => (
-            <article
-              key={cafe.id}
-              className="bg-paper rounded-[4px] overflow-hidden hairline-all flex flex-col"
-            >
-              <div className="aspect-[16/10] w-full overflow-hidden bg-roast/10">
+        {/* Mobile Horizontal Swipe Cards / Tablet 2-Col */}
+        <div className="lg:hidden">
+          <div className="sm:hidden mt-6 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+            <span>{filteredCafes.length} Cafés</span>
+            <span>Swipe →</span>
+          </div>
+          <div className="mt-4 sm:mt-8 flex sm:grid sm:grid-cols-2 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
+            {filteredCafes.map((cafe) => (
+              <article
+                key={cafe.id}
+                className="w-[82vw] max-w-[320px] shrink-0 snap-start sm:w-auto sm:max-w-none bg-white rounded-2xl overflow-hidden border border-espresso/[0.07] shadow-subtle flex flex-col"
+              >
+              <div className="aspect-[16/10] w-full overflow-hidden">
                 <img
                   src={cafe.image}
                   alt={cafe.name}
@@ -224,10 +216,10 @@ export function CafesSection() {
                   <p className="label-editorial text-[10px] text-bean">
                     {cafe.city} · {cafe.hours}
                   </p>
-                  <h3 className="font-serif text-2xl font-light mt-1.5">
+                  <h3 className="text-lg font-semibold tracking-[-0.02em] mt-1">
                     {cafe.name}
                   </h3>
-                  <p className="text-xs text-espresso/70 mt-2 leading-relaxed">
+                  <p className="text-xs text-stone mt-2 leading-relaxed">
                     {cafe.address}
                   </p>
                 </div>
@@ -235,14 +227,15 @@ export function CafesSection() {
                   href={cafe.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 pt-3 hairline-t inline-flex items-center justify-between label-editorial text-[11px] text-espresso hover:text-ember"
+                  className="mt-4 pt-3 border-t border-espresso/[0.07] inline-flex items-center justify-between text-xs font-semibold text-roast"
                 >
                   <span>Get Directions</span>
                   <DiagonalArrow className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

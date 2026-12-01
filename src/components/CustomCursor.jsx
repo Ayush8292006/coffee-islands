@@ -70,24 +70,24 @@ export function CustomCursor() {
       <motion.div
         className="flex items-center justify-center rounded-full"
         animate={{
-          width: isLabel ? 76 : isPointer ? 28 : 10,
-          height: isLabel ? 76 : isPointer ? 28 : 10,
+          width: isLabel ? 74 : isPointer ? 26 : 9,
+          height: isLabel ? 74 : isPointer ? 26 : 9,
           backgroundColor: isLabel
-            ? '#C8642B'
+            ? '#1E3932'
             : isPointer
-            ? 'rgba(200, 100, 43, 0.16)'
-            : '#C8642B',
+            ? 'rgba(30, 57, 50, 0.14)'
+            : '#1E3932',
           borderWidth: isPointer && !isLabel ? 1 : 0,
-          borderColor: '#C8642B',
+          borderColor: '#1E3932',
         }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       >
         {isLabel && (
           <motion.span
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-paper select-none"
+            className="text-[10px] font-sans font-semibold uppercase tracking-[0.14em] text-white select-none"
           >
             {cursor.label}
           </motion.span>

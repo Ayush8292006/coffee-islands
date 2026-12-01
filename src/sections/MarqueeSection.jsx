@@ -45,7 +45,7 @@ export function MarqueeSection() {
   return (
     <section
       aria-label="Coffee Island Craft Highlights"
-      className="bg-crema text-espresso hairline-b py-5 sm:py-6 overflow-hidden select-none"
+      className="bg-white text-espresso border-b border-black/[0.08] py-5 sm:py-6 overflow-hidden select-none"
     >
       <motion.div
         style={{ x: prefersReduced ? '0%' : xPercent }}
@@ -58,10 +58,10 @@ export function MarqueeSection() {
                 key={`${dup}-${idx}`}
                 className="inline-flex items-center gap-7 sm:gap-10 pr-7 sm:pr-10"
               >
-                <span className="font-serif text-xl sm:text-2xl md:text-[28px] font-light tracking-[-0.01em] text-espresso/90">
+                <span className="font-sans text-lg sm:text-xl md:text-2xl font-medium tracking-[-0.025em] text-espresso">
                   {item}
                 </span>
-                <BeanMark className="w-4 h-4 text-bean shrink-0" />
+                <BeanMark className="w-4 h-4 text-ember shrink-0" />
               </span>
             ))}
           </div>

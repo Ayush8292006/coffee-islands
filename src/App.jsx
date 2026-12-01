@@ -13,6 +13,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CartProvider } from './context/CartContext';
 import { CursorProvider } from './context/CursorContext';
 import { Preloader } from './components/Preloader';
+import { ScrollProgressBar } from './components/ScrollReveal';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
@@ -101,6 +102,7 @@ export default function App() {
       <CursorProvider>
         <CartProvider>
           <Preloader />
+          <ScrollProgressBar />
           <CustomCursor />
           <ScrollManager />
           <Header />

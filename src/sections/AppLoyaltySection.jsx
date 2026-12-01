@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { APP_LOYALTY } from '../data/editorial';
 import { BRAND } from '../data/site';
-import { SplitLines } from '../components/SplitText';
+import { ScrollScaleFrame, RevealUp } from '../components/ScrollReveal';
 import { DiagonalArrow } from '../assets/CoffeeAssets';
 
 export function AppLoyaltySection() {
@@ -17,170 +17,156 @@ export function AppLoyaltySection() {
   const phoneRotate = useTransform(
     scrollYProgress,
     [0, 1],
-    prefersReduced ? [0, 0] : [-4.5, 4.5]
+    prefersReduced ? [0, 0] : [-3, 3]
   );
   const phoneY = useTransform(
     scrollYProgress,
     [0, 1],
-    prefersReduced ? [0, 0] : [26, -26]
+    prefersReduced ? [0, 0] : [16, -16]
   );
 
   return (
     <section
       id="app-loyalty"
       ref={sectionRef}
-      className="bg-espresso text-crema film-grain overflow-hidden"
+      className="bg-crema py-10 sm:py-16"
     >
-      <div className="relative z-10 max-w-editorial mx-auto grid grid-cols-1 lg:grid-cols-12">
-        {/* Left Dark Editorial Content */}
-        <div className="lg:col-span-6 px-5 sm:px-8 lg:px-12 py-20 sm:py-28 lg:py-36 flex flex-col justify-between hairline-b lg:hairline-b-0 lg:hairline-r">
-          <div>
-            <p className="label-editorial text-ember mb-5">
-              {APP_LOYALTY.label}
-            </p>
-            <SplitLines
-              as="h2"
-              className="font-serif font-light text-[clamp(38px,5.6vw,78px)] leading-[0.98] tracking-[-0.025em]"
-              lines={[
-                'Sip. Save.',
-                <span key="rep" className="italic text-ember">
+      <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Contained Architectural Forest Green Banner with Scroll Scale */}
+        <ScrollScaleFrame>
+          <div className="bg-roast text-white rounded-3xl overflow-hidden shadow-elevated grid grid-cols-1 lg:grid-cols-12">
+            <RevealUp className="lg:col-span-7 p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+            <div>
+              <p className="label-editorial text-gold mb-4">APP &amp; LOYALTY</p>
+              <h2 className="font-sans font-semibold text-[clamp(34px,4.6vw,58px)] leading-[1.03] tracking-[-0.035em] text-white">
+                Sip. Save.{' '}
+                <span className="font-serif italic font-medium text-gold text-[1.12em]">
                   Repeat.
-                </span>,
-              ]}
-            />
-            <p className="mt-7 text-base sm:text-lg text-crema/75 font-light leading-relaxed max-w-lg">
-              {APP_LOYALTY.description}
-            </p>
-
-            {/* Hairline Benefits List */}
-            <ul className="mt-9 divide-y divide-stone/25 hairline-t hairline-b max-w-lg">
-              {APP_LOYALTY.perks.map((perk, idx) => (
-                <li
-                  key={perk}
-                  className="py-4 flex items-baseline gap-4 text-sm text-crema/88"
-                >
-                  <span className="label-editorial text-[10px] text-ember">
-                    0{idx + 1}
-                  </span>
-                  <span>{perk}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* App Store / Play Store Architectural Buttons */}
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="https://apps.apple.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group min-h-[54px] px-6 py-3 rounded-[3px] border border-crema/30 hover:border-ember hover:bg-ember transition-colors duration-400 flex items-center gap-4"
-            >
-              <div>
-                <p className="label-editorial text-[9px] text-stone group-hover:text-paper/80">
-                  DOWNLOAD ON THE
-                </p>
-                <p className="text-sm font-medium text-crema group-hover:text-paper mt-0.5">
-                  App Store
-                </p>
-              </div>
-              <DiagonalArrow className="w-4 h-4 text-stone group-hover:text-paper" />
-            </a>
-
-            <a
-              href="https://play.google.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group min-h-[54px] px-6 py-3 rounded-[3px] border border-crema/30 hover:border-ember hover:bg-ember transition-colors duration-400 flex items-center gap-4"
-            >
-              <div>
-                <p className="label-editorial text-[9px] text-stone group-hover:text-paper/80">
-                  GET IT ON
-                </p>
-                <p className="text-sm font-medium text-crema group-hover:text-paper mt-0.5">
-                  Google Play
-                </p>
-              </div>
-              <DiagonalArrow className="w-4 h-4 text-stone group-hover:text-paper" />
-            </a>
-          </div>
-        </div>
-
-        {/* Right Phone Mockup Stage with Scroll Tilt */}
-        <div className="lg:col-span-6 bg-roast/70 px-6 py-16 sm:py-24 flex items-center justify-center overflow-hidden">
-          <motion.div
-            style={{ rotate: phoneRotate, y: phoneY }}
-            className="w-[270px] sm:w-[300px] bg-espresso rounded-[28px] p-3 border border-stone/35 will-change-transform"
-          >
-            {/* Speaker notch */}
-            <div className="w-20 h-1.5 bg-stone/30 rounded-full mx-auto mb-3" />
-
-            {/* Phone Screen */}
-            <div className="bg-crema text-espresso rounded-[20px] overflow-hidden">
-              {/* Top App Header */}
-              <div className="px-4 pt-4 pb-3 flex items-center justify-between hairline-b">
-                <img
-                  src={BRAND.logoUrl}
-                  alt="Coffee Island App"
-                  className="h-5 w-auto object-contain brightness-0"
-                />
-                <span className="label-editorial text-[9px] text-ember">
-                  ISLANDER PASS
                 </span>
-              </div>
+              </h2>
+              <p className="mt-5 text-base sm:text-lg text-white/75 leading-relaxed max-w-lg">
+                {APP_LOYALTY.description}
+              </p>
 
-              {/* Hero Barista Visual */}
-              <div className="relative h-44 overflow-hidden">
-                <img
-                  src={APP_LOYALTY.phoneImage}
-                  alt="Fresh barista latte art in Coffee Island mobile app"
-                  loading="lazy"
-                  className="w-full h-full object-cover photo-grade"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 text-crema">
-                  <p className="label-editorial text-[9px] text-crema/80">
-                    RETAIL PRIVILEGE
-                  </p>
-                  <p className="font-serif text-xl font-light">
-                    15% Off Retail Beans
-                  </p>
-                </div>
-              </div>
-
-              {/* Clean App Card Content */}
-              <div className="p-4 space-y-3 bg-paper">
-                <div className="flex items-baseline justify-between pb-3 hairline-b">
-                  <div>
-                    <p className="label-editorial text-[9px] text-stone">
-                      NEAREST CAFÉ
-                    </p>
-                    <p className="font-serif text-base mt-0.5">
-                      GK II · New Delhi
-                    </p>
-                  </div>
-                  <span className="label-editorial text-[9px] text-bean">
-                    OPEN NOW
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between pt-1">
-                  <div>
-                    <p className="label-editorial text-[9px] text-stone">
-                      QUICK ORDER
-                    </p>
-                    <p className="text-xs font-medium mt-0.5">
-                      Global Blend Ethiopia · 75g
-                    </p>
-                  </div>
-                  <span className="px-2.5 py-1.5 bg-ember text-paper rounded-[2px] label-editorial text-[9px]">
-                    ₹279
-                  </span>
-                </div>
-              </div>
+              <ul className="mt-8 divide-y divide-white/10 border-y border-white/10 max-w-lg">
+                {APP_LOYALTY.perks.map((perk, idx) => (
+                  <li
+                    key={perk}
+                    className="py-3.5 flex items-baseline gap-4 text-sm text-white/90"
+                  >
+                    <span className="text-xs font-semibold text-gold">
+                      0{idx + 1}
+                    </span>
+                    <span>{perk}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </motion.div>
-        </div>
+
+            <div className="mt-9 flex flex-wrap gap-3.5">
+              <a
+                href="https://apps.apple.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group min-h-[52px] px-6 py-2.5 rounded-full bg-white text-espresso hover:bg-gold transition-colors duration-300 flex items-center gap-4"
+              >
+                <div>
+                  <p className="text-[9px] font-semibold uppercase tracking-widest opacity-60">
+                    Download on the
+                  </p>
+                  <p className="text-sm font-semibold">App Store</p>
+                </div>
+                <DiagonalArrow className="w-4 h-4" />
+              </a>
+
+              <a
+                href="https://play.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group min-h-[52px] px-6 py-2.5 rounded-full bg-white/10 border border-white/20 hover:bg-white hover:text-espresso text-white transition-colors duration-300 flex items-center gap-4"
+              >
+                <div>
+                  <p className="text-[9px] font-semibold uppercase tracking-widest opacity-70">
+                    Get it on
+                  </p>
+                  <p className="text-sm font-semibold">Google Play</p>
+                </div>
+                <DiagonalArrow className="w-4 h-4" />
+              </a>
+            </div>
+          </RevealUp>
+
+          <div className="lg:col-span-5 bg-roast-dark px-6 py-12 sm:py-16 flex items-center justify-center overflow-hidden">
+            <motion.div
+              style={{ rotate: phoneRotate, y: phoneY }}
+              className="w-[265px] sm:w-[290px] bg-espresso rounded-[34px] p-2.5 border border-white/15 shadow-elevated will-change-transform"
+            >
+              <div className="w-20 h-4 bg-black rounded-full mx-auto mb-2.5" />
+
+              <div className="bg-white text-espresso rounded-[24px] overflow-hidden">
+                <div className="px-4 py-3 flex items-center justify-between border-b border-espresso/[0.06]">
+                  <img
+                    src={BRAND.logoUrl}
+                    alt="Coffee Island App"
+                    className="h-5 w-auto object-contain brightness-0"
+                  />
+                  <span className="px-2.5 py-0.5 rounded-full bg-paper text-[9px] font-semibold tracking-wider uppercase text-roast">
+                    ISLANDER PASS
+                  </span>
+                </div>
+
+                <div className="relative h-40 overflow-hidden">
+                  <img
+                    src={APP_LOYALTY.phoneImage}
+                    alt="Coffee Island barista pour"
+                    loading="lazy"
+                    className="w-full h-full object-cover photo-grade"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-4 right-4 text-white">
+                    <p className="text-[9px] font-semibold uppercase tracking-widest text-gold">
+                      RETAIL PRIVILEGE
+                    </p>
+                    <p className="text-base font-semibold">
+                      15% Off Retail Beans
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-4 space-y-3 bg-white">
+                  <div className="flex items-baseline justify-between pb-3 border-b border-espresso/[0.06]">
+                    <div>
+                      <p className="text-[9px] font-semibold uppercase tracking-widest text-stone">
+                        NEAREST CAFÉ
+                      </p>
+                      <p className="text-sm font-semibold mt-0.5">
+                        GK II · New Delhi
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-semibold text-roast">
+                      ● Open
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-0.5">
+                    <div>
+                      <p className="text-[9px] font-semibold uppercase tracking-widest text-stone">
+                        QUICK ORDER
+                      </p>
+                      <p className="text-xs font-semibold mt-0.5">
+                        Global Blend Ethiopia · 75g
+                      </p>
+                    </div>
+                    <span className="px-3 py-1 bg-roast text-white rounded-full text-[10px] font-semibold">
+                      ₹279
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+          </div>
+        </ScrollScaleFrame>
       </div>
     </section>
   );

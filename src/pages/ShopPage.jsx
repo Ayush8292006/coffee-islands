@@ -51,7 +51,11 @@ export function ShopPage() {
   }, [activeCategory, sortBy]);
 
   const handleAdd = (product) => {
-    addItem(product, 1, product.grindOptions ? product.grindOptions[0] : product.weight);
+    addItem(
+      product,
+      1,
+      product.grindOptions ? product.grindOptions[0] : product.weight
+    );
     setAddedId(product.id);
     setTimeout(() => {
       setAddedId((curr) => (curr === product.id ? null : curr));
@@ -62,51 +66,43 @@ export function ShopPage() {
     <PageTransition>
       <main className="bg-crema text-espresso pt-32 sm:pt-36 pb-24 min-h-screen">
         <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
-          {/* Editorial Header */}
-          <div className="pb-10 sm:pb-14 hairline-b flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          {/* Header */}
+          <div className="pb-10 sm:pb-12 border-b border-espresso/[0.08] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <p className="label-editorial text-bean mb-4">
+              <p className="label-editorial text-bean mb-3">
                 THE ROASTERY CATALOG
               </p>
-              <SplitLines
-                as="h1"
-                immediate
-                className="font-serif font-light text-[clamp(40px,6vw,84px)] leading-[0.98] tracking-[-0.025em]"
-                lines={[
-                  'Shop Specialty',
-                  <span key="c" className="italic">
-                    Coffee &amp; Craft.
-                  </span>,
-                ]}
-              />
+              <h1 className="font-sans font-semibold text-[clamp(36px,5.2vw,68px)] leading-[1.0] tracking-[-0.035em] text-espresso">
+                Shop Specialty Coffee &amp; Craft.
+              </h1>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <p className="text-xs text-espresso/70">
+              <p className="text-xs font-medium text-stone">
                 Free shipping above {formatINR(BRAND.freeShippingThreshold)} · 15%
                 off retail
               </p>
               <button
                 type="button"
                 onClick={openCart}
-                className="label-editorial text-[11px] text-ember editorial-underline text-left sm:text-right"
+                className="px-4 py-2 rounded-full bg-paper hover:bg-espresso hover:text-white text-xs font-semibold transition-colors text-left sm:text-center"
               >
-                Open Cart Drawer
+                Open Cart
               </button>
             </div>
           </div>
 
-          {/* Mobile Category Strip */}
-          <div className="lg:hidden py-5 hairline-b flex gap-2 overflow-x-auto no-scrollbar">
+          {/* Mobile Category Pills */}
+          <div className="lg:hidden py-5 border-b border-black/[0.08] flex gap-2 overflow-x-auto no-scrollbar">
             {SHOP_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => handleCategorySelect(cat)}
-                className={`shrink-0 min-h-[40px] px-3.5 py-2 rounded-[3px] label-editorial text-[10px] transition-colors ${
+                className={`shrink-0 min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                   activeCategory === cat
-                    ? 'bg-espresso text-crema'
-                    : 'bg-paper text-espresso/80 hairline-all'
+                    ? 'bg-espresso text-white'
+                    : 'bg-paper text-espresso/80 border border-black/[0.06]'
                 }`}
               >
                 {cat}
@@ -114,13 +110,14 @@ export function ShopPage() {
             ))}
           </div>
 
-          {/* Main Grid: Sidebar + Products */}
           <div className="pt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             {/* Desktop Sidebar */}
             <aside className="hidden lg:block lg:col-span-3">
-              <div className="sticky top-32">
-                <p className="label-editorial text-stone mb-5">CATEGORIES</p>
-                <ul className="divide-y divide-stone/25 hairline-t hairline-b">
+              <div className="sticky top-28 bg-paper rounded-2xl p-5 border border-black/[0.06]">
+                <p className="label-editorial text-[10px] text-stone mb-4 px-2">
+                  CATEGORIES
+                </p>
+                <ul className="space-y-1">
                   {SHOP_CATEGORIES.map((cat) => {
                     const active = activeCategory === cat;
                     const count =
@@ -134,14 +131,18 @@ export function ShopPage() {
                           onClick={() => handleCategorySelect(cat)}
                           onMouseEnter={() => setCursorMode('pointer')}
                           onMouseLeave={resetCursor}
-                          className={`w-full py-3.5 flex items-center justify-between text-left transition-colors ${
+                          className={`w-full px-3 py-2.5 rounded-xl flex items-center justify-between text-left text-sm transition-colors ${
                             active
-                              ? 'text-ember font-medium'
-                              : 'text-espresso/80 hover:text-espresso'
+                              ? 'bg-roast text-white font-semibold'
+                              : 'text-espresso/80 hover:bg-white hover:text-espresso'
                           }`}
                         >
-                          <span className="text-sm">{cat}</span>
-                          <span className="label-editorial text-[10px] text-stone">
+                          <span>{cat}</span>
+                          <span
+                            className={`text-[11px] font-semibold ${
+                              active ? 'text-white/70' : 'text-stone'
+                            }`}
+                          >
                             {count < 10 ? `0${count}` : count}
                           </span>
                         </button>
@@ -154,12 +155,16 @@ export function ShopPage() {
 
             {/* Product Grid */}
             <div className="lg:col-span-9">
-              {/* Toolbar */}
-              <div className="flex items-center justify-between gap-4 pb-6 mb-8 hairline-b">
-                <p className="label-editorial text-[11px] text-stone">
-                  SHOWING {filteredProducts.length}{' '}
-                  {filteredProducts.length === 1 ? 'ITEM' : 'ITEMS'} IN{' '}
-                  <span className="text-espresso">{activeCategory}</span>
+              <div className="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-black/[0.08]">
+                <p className="text-xs font-medium text-stone">
+                  Showing{' '}
+                  <span className="font-semibold text-espresso">
+                    {filteredProducts.length}
+                  </span>{' '}
+                  {filteredProducts.length === 1 ? 'item' : 'items'} in{' '}
+                  <span className="font-semibold text-espresso">
+                    {activeCategory}
+                  </span>
                 </p>
 
                 <div className="flex items-center gap-3">
@@ -173,7 +178,7 @@ export function ShopPage() {
                     id="shop-sort"
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="bg-paper hairline-all rounded-[3px] px-3 py-2 text-xs text-espresso outline-none focus:border-ember"
+                    className="bg-paper border border-black/10 rounded-full px-4 py-2 text-xs font-medium text-espresso outline-none focus:border-espresso"
                   >
                     <option value="featured">Featured</option>
                     <option value="price-asc">Price: Low to High</option>
@@ -182,19 +187,18 @@ export function ShopPage() {
                 </div>
               </div>
 
-              {/* Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-7 gap-y-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                 {filteredProducts.map((product) => (
                   <article
                     key={product.id}
-                    className="group flex flex-col justify-between"
+                    className="group bg-white rounded-2xl p-3 border border-black/[0.07] hover:border-black/20 hover:shadow-subtle transition-all duration-400 flex flex-col justify-between"
                   >
                     <div>
                       <Link
                         to={`/product/${product.slug}`}
                         onMouseEnter={() => setCursorMode('label', 'View')}
                         onMouseLeave={resetCursor}
-                        className="relative block aspect-[4/4] rounded-[4px] overflow-hidden hairline-all bg-paper"
+                        className="relative block aspect-[4/4] rounded-xl overflow-hidden bg-paper"
                       >
                         <img
                           src={product.image}
@@ -204,44 +208,44 @@ export function ShopPage() {
                             product.isPackCutout
                               ? `object-contain p-7 ${
                                   product.darkVariant
-                                    ? 'brightness-[0.22] contrast-150'
+                                    ? 'invert-[0.88] contrast-125 brightness-95'
                                     : ''
                                 }`
                               : 'object-cover photo-grade'
                           }`}
                         />
-                        <span className="absolute top-3.5 left-3.5 px-2 py-0.5 bg-paper/90 rounded-[2px] label-editorial text-[9px] text-espresso/75">
+                        <span className="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm rounded-full text-[10px] font-semibold tracking-wider uppercase text-espresso/75">
                           {product.category}
                         </span>
                       </Link>
 
-                      <div className="mt-4">
-                        <p className="label-editorial text-[10px] text-bean">
+                      <div className="px-1.5 pt-4">
+                        <p className="text-[11px] font-semibold text-ember">
                           {product.origin} · {product.weight}
                         </p>
                         <Link
                           to={`/product/${product.slug}`}
-                          className="mt-1 block font-serif text-xl sm:text-2xl font-light text-espresso group-hover:text-ember transition-colors leading-snug"
+                          className="mt-1 block text-lg font-semibold tracking-[-0.02em] text-espresso group-hover:text-ember transition-colors leading-snug"
                         >
                           {product.name}
                         </Link>
-                        <p className="mt-2 text-xs text-espresso/70 leading-relaxed line-clamp-2">
+                        <p className="mt-1.5 text-xs text-stone leading-relaxed line-clamp-2">
                           {product.description}
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-4 hairline-t flex items-center justify-between gap-3">
-                      <span className="font-serif text-xl text-espresso">
+                    <div className="px-1.5 mt-5 pt-4 border-t border-black/[0.06] flex items-center justify-between gap-3">
+                      <span className="text-lg font-semibold tracking-[-0.02em] text-espresso">
                         {formatINR(product.price)}
                       </span>
                       <EditorialButton
                         onClick={() => handleAdd(product)}
-                        variant="outline-dark"
+                        variant="espresso"
                         size="sm"
                         added={addedId === product.id}
                       >
-                        Add to Cart
+                        Add
                       </EditorialButton>
                     </div>
                   </article>

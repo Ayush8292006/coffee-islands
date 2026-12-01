@@ -1,17 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useCursor } from '../context/CursorContext';
 
-/**
- * Editorial button with dual-layer sliding text and left->right ember wipe.
- * Sharp premium radius (2px), zero generic shadows.
- */
 export function EditorialButton({
   children,
   to,
   href,
   onClick,
-  variant = 'ember', // 'ember' | 'outline-dark' | 'outline-light' | 'espresso'
-  size = 'md', // 'sm' | 'md' | 'lg'
+  variant = 'ember', // 'ember' (Deep Forest) | 'white' | 'espresso' | 'outline-dark' | 'outline-light'
+  size = 'md',
   className = '',
   type = 'button',
   disabled = false,
@@ -21,28 +17,32 @@ export function EditorialButton({
   const { setCursorMode, resetCursor } = useCursor();
 
   const sizeClasses = {
-    sm: 'px-4 py-2.5 text-[11px] min-h-[40px]',
-    md: 'px-6 py-3.5 text-[12px] min-h-[46px]',
-    lg: 'px-8 py-4 text-[12px] min-h-[52px]',
+    sm: 'px-4 py-2 text-[12px] min-h-[38px]',
+    md: 'px-6 py-3 text-[13px] min-h-[46px]',
+    lg: 'px-7 py-3.5 text-[14px] min-h-[52px]',
   }[size];
 
   const variantClasses = {
     ember:
-      'bg-ember text-paper border border-ember hover:text-paper',
+      'bg-roast text-white border border-roast hover:border-espresso hover:text-white',
+    white:
+      'bg-white text-espresso border border-white hover:border-roast hover:text-white',
     espresso:
-      'bg-espresso text-crema border border-espresso hover:text-paper',
+      'bg-espresso text-white border border-espresso hover:border-roast hover:text-white',
     'outline-dark':
-      'bg-transparent text-espresso border border-espresso/35 hover:border-ember hover:text-paper',
+      'bg-transparent text-espresso border border-espresso/20 hover:border-roast hover:text-white',
     'outline-light':
-      'bg-transparent text-crema border border-crema/35 hover:border-ember hover:text-paper',
+      'bg-white/10 backdrop-blur-sm text-white border border-white/30 hover:border-white hover:text-espresso',
   }[variant];
 
   const wipeBg =
     variant === 'ember'
-      ? 'bg-roast'
-      : 'bg-ember';
+      ? 'bg-espresso'
+      : variant === 'outline-light'
+      ? 'bg-white'
+      : 'bg-roast';
 
-  const baseClass = `group relative shrink-0 inline-flex items-center justify-center overflow-hidden rounded-[3px] font-sans font-medium uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-500 ease-editorial select-none disabled:opacity-50 ${sizeClasses} ${variantClasses} ${className}`;
+  const baseClass = `group relative shrink-0 inline-flex items-center justify-center overflow-hidden rounded-full font-sans font-medium tracking-[-0.01em] whitespace-nowrap transition-colors duration-400 ease-editorial select-none disabled:opacity-50 ${sizeClasses} ${variantClasses} ${className}`;
 
   const content = (
     <>
@@ -50,7 +50,7 @@ export function EditorialButton({
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-500 ease-editorial ${wipeBg}`}
       />
-      <span className="relative z-10 inline-flex flex-col overflow-hidden h-[1.3em] leading-[1.3em] px-1">
+      <span className="relative z-10 inline-flex flex-col overflow-hidden h-[1.35em] leading-[1.35em] px-0.5">
         {added ? (
           <span className="inline-flex items-center justify-center gap-1.5">Added ✓</span>
         ) : (

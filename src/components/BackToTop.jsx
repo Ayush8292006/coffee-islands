@@ -25,22 +25,18 @@ export function BackToTop() {
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progress);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <AnimatePresence>
       {visible && (
         <motion.button
           type="button"
-          onClick={scrollToTop}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed right-5 bottom-20 md:bottom-7 z-40 w-11 h-11 rounded-full bg-espresso/95 text-crema flex items-center justify-center hover:bg-ember transition-colors duration-300"
+          className="fixed right-5 bottom-20 md:bottom-7 z-40 w-11 h-11 rounded-full bg-roast text-white shadow-card flex items-center justify-center hover:bg-espresso transition-colors duration-300"
         >
           <svg
             className="absolute inset-0 w-full h-full -rotate-90"
@@ -52,22 +48,22 @@ export function BackToTop() {
               cy="22"
               r={radius}
               fill="none"
-              stroke="rgba(156,145,137,0.3)"
-              strokeWidth="1.25"
+              stroke="rgba(255,255,255,0.2)"
+              strokeWidth="1.5"
             />
             <circle
               cx="22"
               cy="22"
               r={radius}
               fill="none"
-              stroke="#C8642B"
-              strokeWidth="1.5"
+              stroke="#C4A484"
+              strokeWidth="1.8"
               strokeDasharray={circumference}
               strokeDashoffset={dashOffset}
-              strokeLinecap="square"
+              strokeLinecap="round"
             />
           </svg>
-          <ArrowUp className="w-4 h-4 relative z-10" strokeWidth={1.5} />
+          <ArrowUp className="w-4 h-4 relative z-10" strokeWidth={1.75} />
         </motion.button>
       )}
     </AnimatePresence>

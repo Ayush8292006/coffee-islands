@@ -25,7 +25,7 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 80);
+      setScrolled(y > 60);
 
       if (y > 160 && y > lastScrollY.current + 6 && !mobileOpen) {
         setHidden(true);
@@ -40,12 +40,10 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [mobileOpen]);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
@@ -90,22 +88,22 @@ export function Header() {
           hidden ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
-        {/* Announcement Bar */}
-        <div className="bg-espresso text-crema/90 px-4 py-2 text-center hairline-b">
-          <p className="label-editorial text-[10px] sm:text-[11px] tracking-[0.16em] truncate">
+        {/* Signature Botanical Forest Announcement Strip */}
+        <div className="bg-roast text-white/95 px-4 py-2 text-center">
+          <p className="text-[11px] font-medium tracking-[0.06em] truncate">
             {BRAND.announcement}
           </p>
         </div>
 
         {/* Main Navigation Bar */}
         <div
-          className={`transition-colors duration-500 ease-editorial ${
+          className={`transition-all duration-400 ease-editorial ${
             isTransparent
-              ? 'bg-transparent text-crema border-b border-crema/15'
-              : 'bg-crema text-espresso border-b border-stone/30'
+              ? 'bg-espresso/15 backdrop-blur-sm text-white border-b border-white/10'
+              : 'bg-white/95 backdrop-blur-md text-espresso border-b border-espresso/[0.08] shadow-subtle'
           }`}
         >
-          <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 h-16 lg:h-[74px] flex items-center justify-between gap-4">
+          <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 h-16 lg:h-[72px] flex items-center justify-between gap-4">
             {/* Desktop Left Nav */}
             <nav
               aria-label="Primary Left"
@@ -118,7 +116,7 @@ export function Header() {
                   onClick={() => handleNavClick(item.to)}
                   onMouseEnter={() => setCursorMode('pointer')}
                   onMouseLeave={resetCursor}
-                  className="label-editorial text-[11px] editorial-underline py-1"
+                  className="text-[13px] font-medium tracking-[-0.01em] editorial-underline py-1 opacity-85 hover:opacity-100 transition-opacity"
                 >
                   {item.label}
                 </button>
@@ -136,7 +134,7 @@ export function Header() {
               <img
                 src={BRAND.logoUrl}
                 alt="Coffee Island"
-                className={`h-8 sm:h-9 lg:h-10 w-auto object-contain transition-[filter] duration-500 ${
+                className={`h-8 sm:h-9 lg:h-10 w-auto object-contain transition-[filter] duration-400 ${
                   isTransparent ? 'brightness-0 invert' : 'brightness-0'
                 }`}
               />
@@ -152,7 +150,7 @@ export function Header() {
                     onClick={() => handleNavClick(item.to)}
                     onMouseEnter={() => setCursorMode('pointer')}
                     onMouseLeave={resetCursor}
-                    className="label-editorial text-[11px] editorial-underline py-1 whitespace-nowrap"
+                    className="text-[13px] font-medium tracking-[-0.01em] editorial-underline py-1 opacity-85 hover:opacity-100 transition-opacity whitespace-nowrap"
                   >
                     {item.label}
                   </button>
@@ -162,7 +160,7 @@ export function Header() {
               <span
                 aria-hidden="true"
                 className={`h-4 w-[1px] ${
-                  isTransparent ? 'bg-crema/25' : 'bg-stone/40'
+                  isTransparent ? 'bg-white/25' : 'bg-espresso/15'
                 }`}
               />
 
@@ -174,7 +172,7 @@ export function Header() {
                 }}
                 onMouseEnter={() => setCursorMode('pointer')}
                 onMouseLeave={resetCursor}
-                className="label-editorial text-[11px] editorial-underline py-1 whitespace-nowrap"
+                className="text-[13px] font-medium opacity-85 hover:opacity-100 transition-opacity whitespace-nowrap"
               >
                 Sign In
               </button>
@@ -185,41 +183,43 @@ export function Header() {
                 aria-label={`Open shopping cart with ${count} items`}
                 onMouseEnter={() => setCursorMode('pointer')}
                 onMouseLeave={resetCursor}
-                className="relative inline-flex items-center gap-1.5 py-1 label-editorial text-[11px]"
+                className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold transition-colors ${
+                  isTransparent
+                    ? 'bg-white/15 hover:bg-white/25 text-white'
+                    : 'bg-paper hover:bg-surface text-espresso'
+                }`}
               >
-                <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
+                <ShoppingBag className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <motion.span
                   key={bumpKey}
-                  initial={{ scale: 1.35 }}
+                  initial={{ scale: 1.3 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                  className="inline-block min-w-[16px] text-center"
                 >
-                  ({count})
+                  {count}
                 </motion.span>
               </button>
 
               <EditorialButton
                 to="/shop"
-                variant="ember"
+                variant={isTransparent ? 'white' : 'ember'}
                 size="sm"
-                className="whitespace-nowrap"
               >
                 Quick Order
               </EditorialButton>
             </div>
 
-            {/* Mobile Right Controls: Cart + Menu */}
-            <div className="flex lg:hidden items-center gap-1">
+            {/* Mobile Right Controls */}
+            <div className="flex lg:hidden items-center gap-1.5">
               <button
                 type="button"
                 onClick={openCart}
                 aria-label={`Cart (${count})`}
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1"
               >
-                <ShoppingBag className="w-5 h-5" strokeWidth={1.5} />
+                <ShoppingBag className="w-5 h-5" strokeWidth={1.6} />
                 {count > 0 && (
-                  <span className="text-[11px] font-medium text-ember">
+                  <span className="text-[11px] font-semibold">
                     {count}
                   </span>
                 )}
@@ -230,24 +230,24 @@ export function Header() {
                 aria-label="Open navigation menu"
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
-                <Menu className="w-6 h-6" strokeWidth={1.4} />
+                <Menu className="w-6 h-6" strokeWidth={1.6} />
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Full-Screen Espresso Overlay Menu */}
+      {/* Mobile Full-Screen Botanical Forest Overlay Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
             animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-            transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
-            className="fixed inset-0 z-[75] bg-espresso text-crema film-grain flex flex-col justify-between p-6 overflow-y-auto"
+            transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+            className="fixed inset-0 z-[75] bg-roast text-white flex flex-col justify-between p-6 overflow-y-auto"
           >
-            <div className="relative z-10 flex items-center justify-between pb-5 hairline-b">
+            <div className="flex items-center justify-between pb-5 border-b border-white/15">
               <img
                 src={BRAND.logoUrl}
                 alt="Coffee Island"
@@ -257,15 +257,15 @@ export function Header() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-crema"
+                className="min-w-[44px] min-h-[44px] rounded-full bg-white/10 flex items-center justify-center text-white"
               >
-                <X className="w-6 h-6" strokeWidth={1.4} />
+                <X className="w-5 h-5" strokeWidth={1.6} />
               </button>
             </div>
 
             <nav
               aria-label="Mobile Navigation"
-              className="relative z-10 my-auto py-8 flex flex-col gap-3"
+              className="my-auto py-8 flex flex-col gap-2"
             >
               {mobileLinks.map((item, idx) => (
                 <div key={item.label} className="overflow-hidden">
@@ -275,13 +275,13 @@ export function Header() {
                     initial={{ y: '100%', opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{
-                      duration: 0.7,
-                      delay: 0.14 + idx * 0.06,
+                      duration: 0.65,
+                      delay: 0.1 + idx * 0.055,
                       ease: EDITORIAL_EASE,
                     }}
-                    className="w-full text-left font-serif text-4xl sm:text-5xl font-light text-crema hover:text-ember transition-colors py-1.5 flex items-baseline gap-4"
+                    className="w-full text-left font-sans text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-white hover:text-gold transition-colors py-2 flex items-baseline gap-4"
                   >
-                    <span className="label-editorial text-stone text-[10px]">
+                    <span className="text-xs font-medium text-gold/80 tracking-widest">
                       0{idx + 1}
                     </span>
                     <span>{item.label}</span>
@@ -290,12 +290,12 @@ export function Header() {
               ))}
             </nav>
 
-            <div className="relative z-10 pt-6 hairline-t flex flex-col gap-4">
+            <div className="pt-6 border-t border-white/15 flex flex-col gap-4">
               <div className="flex gap-3">
                 <EditorialButton
                   to="/shop"
                   onClick={() => setMobileOpen(false)}
-                  variant="ember"
+                  variant="white"
                   className="flex-1"
                 >
                   Quick Order
@@ -312,7 +312,7 @@ export function Header() {
                   Sign In
                 </EditorialButton>
               </div>
-              <p className="label-editorial text-stone text-[10px]">
+              <p className="text-[11px] text-white/55 tracking-wide">
                 {BRAND.established} · {COMPANY_INFO.email}
               </p>
             </div>
@@ -320,7 +320,7 @@ export function Header() {
         )}
       </AnimatePresence>
 
-      {/* Minimal Sign In Modal */}
+      {/* Sign In Modal */}
       <AnimatePresence>
         {signInOpen && (
           <div
@@ -334,41 +334,41 @@ export function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSignInOpen(false)}
-              className="fixed inset-0 bg-espresso/75"
+              className="fixed inset-0 bg-espresso/55 backdrop-blur-sm"
             />
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-              className="relative z-10 w-full max-w-md bg-paper text-espresso p-8 sm:p-10 rounded-[4px] hairline-all"
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
+              className="relative z-10 w-full max-w-md bg-white text-espresso p-8 sm:p-10 rounded-2xl shadow-elevated border border-espresso/10"
             >
               <button
                 type="button"
                 onClick={() => setSignInOpen(false)}
                 aria-label="Close sign in"
-                className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-stone hover:text-espresso"
+                className="absolute top-4 right-4 w-10 h-10 rounded-full hover:bg-paper flex items-center justify-center text-stone hover:text-espresso transition-colors"
               >
-                <X className="w-5 h-5" strokeWidth={1.4} />
+                <X className="w-5 h-5" strokeWidth={1.6} />
               </button>
 
-              <p className="label-editorial text-bean">LOYALTY ACCOUNT</p>
-              <h2 className="font-serif text-3xl mt-2">
-                Sip. Save. <span className="italic">Repeat.</span>
+              <p className="label-editorial text-bean">ISLANDER REWARDS</p>
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] mt-2">
+                Sip. Save. Repeat.
               </h2>
 
               {signInDone ? (
-                <div className="mt-6 pt-6 hairline-t">
-                  <p className="text-sm text-espresso/80 leading-relaxed">
-                    A magic sign-in link has been dispatched to your inbox.
-                    Enjoy 15% off on retail orders.
+                <div className="mt-6 pt-6 border-t border-espresso/10">
+                  <p className="text-sm text-stone leading-relaxed">
+                    A sign-in link has been sent to your inbox. Enjoy 15% off on
+                    retail coffee packs.
                   </p>
                   <EditorialButton
                     onClick={() => setSignInOpen(false)}
-                    variant="espresso"
+                    variant="ember"
                     className="mt-6 w-full"
                   >
-                    Return to Roastery
+                    Back to Store
                   </EditorialButton>
                 </div>
               ) : (
@@ -382,16 +382,16 @@ export function Header() {
                   <div>
                     <label
                       htmlFor="signin-email"
-                      className="label-editorial text-stone block mb-2"
+                      className="text-xs font-semibold text-espresso/75 block mb-2"
                     >
-                      Email or Mobile
+                      Email address
                     </label>
                     <input
                       id="signin-email"
                       type="email"
                       required
                       placeholder="you@domain.in"
-                      className="w-full bg-transparent border-b border-espresso/30 focus:border-ember py-2.5 text-sm outline-none transition-colors"
+                      className="w-full bg-crema border border-espresso/15 focus:border-roast rounded-xl px-4 py-3 text-sm outline-none transition-colors"
                     />
                   </div>
                   <EditorialButton type="submit" variant="ember" className="w-full">

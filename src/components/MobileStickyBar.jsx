@@ -27,12 +27,12 @@ export function MobileStickyBar() {
           initial={{ y: '100%' }}
           animate={{ y: 0 }}
           exit={{ y: '100%' }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-espresso text-crema hairline-t px-4 py-2.5 flex items-center justify-between gap-3"
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md text-espresso border-t border-black/10 px-4 py-2.5 flex items-center justify-between gap-3"
         >
           <Link
             to="/shop"
-            className="flex-1 min-h-[44px] flex items-center justify-center bg-ember text-paper rounded-[3px] label-editorial text-[11px] font-medium"
+            className="flex-1 min-h-[44px] flex items-center justify-center bg-roast text-white rounded-full text-xs font-semibold tracking-wide"
           >
             Shop Coffee
           </Link>
@@ -40,9 +40,9 @@ export function MobileStickyBar() {
             type="button"
             onClick={openCart}
             aria-label="Open Cart"
-            className="min-h-[44px] px-4 border border-stone/35 rounded-[3px] flex items-center gap-2 text-crema text-xs uppercase tracking-[0.16em]"
+            className="min-h-[44px] px-4 bg-paper border border-black/10 rounded-full flex items-center gap-2 text-espresso text-xs font-semibold"
           >
-            <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
+            <ShoppingBag className="w-4 h-4" strokeWidth={1.6} />
             <span>{count}</span>
           </button>
         </motion.div>

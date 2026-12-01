@@ -6,21 +6,26 @@ import {
   PRODUCTS,
   formatINR,
 } from '../data/products';
-import { SplitLines, EDITORIAL_EASE } from '../components/SplitText';
+import { EDITORIAL_EASE } from '../components/SplitText';
+import { RevealUp, StaggerReveal, StaggerCard } from '../components/ScrollReveal';
 import { EditorialButton } from '../components/EditorialButton';
 import { HairlineArrow } from '../assets/CoffeeAssets';
 import { useCart } from '../context/CartContext';
 import { useCursor } from '../context/CursorContext';
 
 export function CoffeeCollectionSection() {
-  const [activeTab, setActiveTab] = useState(COFFEE_COLLECTION_TABS[0].id);
+  const [activeTab, setActiveTab] = useState('all');
   const [addedId, setAddedId] = useState(null);
   const { addItem } = useCart();
   const { setCursorMode, resetCursor } = useCursor();
 
-  const tabProducts = PRODUCTS.filter(
-    (p) => p.isCoffee && p.collection === activeTab
-  );
+  const allCoffee = PRODUCTS.filter((p) => p.isCoffee);
+  const visibleProducts =
+    activeTab === 'all'
+      ? allCoffee
+      : allCoffee.filter((p) => p.collection === activeTab);
+
+  const tabs = [{ id: 'all', label: 'All Roasts' }, ...COFFEE_COLLECTION_TABS];
 
   const handleAdd = (product) => {
     addItem(product, 1, 'Whole Bean');
@@ -33,32 +38,25 @@ export function CoffeeCollectionSection() {
   return (
     <section
       id="the-coffee"
-      className="bg-espresso text-crema film-grain py-20 sm:py-28 lg:py-36 overflow-hidden"
+      className="bg-crema text-espresso py-20 sm:py-28"
     >
-      <div className="relative z-10 max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Section Header + Sliding Tabs */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 sm:pb-14 hairline-b">
-          <div className="lg:col-span-7">
-            <p className="label-editorial text-ember mb-4">02 — THE COFFEE</p>
-            <SplitLines
-              as="h2"
-              className="font-serif font-light text-[clamp(36px,5.5vw,76px)] leading-[1.02] tracking-[-0.025em]"
-              lines={[
-                'Every Coffee',
-                <>
-                  Tells a <span className="italic">Story.</span>
-                </>,
-              ]}
-            />
+      <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
+        <RevealUp className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-espresso/[0.08]">
+          <div>
+            <p className="label-editorial text-bean mb-3">
+              SIGNATURE ROASTERY COLLECTION
+            </p>
+            <h2 className="font-sans font-semibold text-[clamp(32px,4.2vw,52px)] leading-[1.06] tracking-[-0.03em] text-espresso">
+              Every Coffee Tells a Story.
+            </h2>
           </div>
 
-          {/* Tabs with sliding underline */}
           <div
             role="tablist"
             aria-label="Coffee Collections"
-            className="lg:col-span-5 flex flex-wrap lg:justify-end gap-x-7 gap-y-3"
+            className="w-full lg:w-auto min-w-0 flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 p-1.5 rounded-full bg-paper border border-espresso/[0.06]"
           >
-            {COFFEE_COLLECTION_TABS.map((tab) => {
+            {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
                 <button
@@ -69,162 +67,149 @@ export function CoffeeCollectionSection() {
                   onClick={() => setActiveTab(tab.id)}
                   onMouseEnter={() => setCursorMode('pointer')}
                   onMouseLeave={resetCursor}
-                  className={`relative pb-2.5 label-editorial text-[11px] sm:text-[12px] transition-colors min-h-[44px] flex items-end ${
+                  className={`relative shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-colors min-h-[38px] ${
                     isActive
-                      ? 'text-crema'
-                      : 'text-stone hover:text-crema/80'
+                      ? 'text-white'
+                      : 'text-espresso/70 hover:text-espresso'
                   }`}
                 >
-                  {tab.label}
                   {isActive && (
                     <motion.span
-                      layoutId="coffee-tab-underline"
-                      transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-                      className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-ember"
+                      layoutId="coffee-tab-pill"
+                      transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
+                      className="absolute inset-0 rounded-full bg-roast"
                     />
                   )}
+                  <span className="relative z-10">{tab.label}</span>
                 </button>
               );
             })}
           </div>
+        </RevealUp>
+
+        {/* Mobile Swipe Hint */}
+        <div className="md:hidden mt-6 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
+          <span>{visibleProducts.length} Roasts</span>
+          <span>Swipe →</span>
         </div>
 
-        {/* Editorial Product Rows (NOT generic cards!) */}
+        {/* Horizontal Snap Carousel on Mobile / 3-Col Staggered Grid on Desktop */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-            className="divide-y divide-stone/25"
+            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
           >
-            {tabProducts.map((product, index) => (
-              <article
-                key={product.id}
-                className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-              >
-                {/* Visual Stage */}
-                <Link
-                  to={`/product/${product.slug}`}
-                  onMouseEnter={() => setCursorMode('label', 'View')}
-                  onMouseLeave={resetCursor}
-                  className={`lg:col-span-5 group relative overflow-hidden rounded-[4px] ${
-                    index % 2 === 1 ? 'lg:order-2' : ''
-                  }`}
+            <StaggerReveal
+              stagger={0.08}
+              className="mt-4 md:mt-10 flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0"
+            >
+              {visibleProducts.map((product) => (
+                <StaggerCard
+                  key={product.id}
+                  className="w-[80vw] max-w-[320px] shrink-0 snap-start md:w-auto md:max-w-none flex"
                 >
-                  <div className="relative aspect-[4/3] bg-roast/90 flex items-center justify-center overflow-hidden hairline-all">
-                    <motion.img
-                      src={product.image}
-                      alt={product.name}
-                      loading="lazy"
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.75, ease: EDITORIAL_EASE }}
-                      className={`w-full h-full transition-transform duration-700 ease-editorial group-hover:scale-[1.04] ${
-                        product.isPackCutout
-                          ? 'object-contain p-7 sm:p-10'
-                          : 'object-cover photo-grade-dark'
-                      }`}
-                    />
-                    <span className="absolute top-4 left-4 label-editorial text-[10px] text-crema/70">
-                      0{index + 1} / {product.weight}
-                    </span>
-                    {product.accentNote && (
-                      <span className="absolute bottom-4 right-4 label-editorial text-[10px] text-ember">
-                        {product.accentNote}
-                      </span>
-                    )}
-                  </div>
-                </Link>
-
-                {/* Editorial Details */}
-                <div
-                  className={`lg:col-span-7 flex flex-col justify-between ${
-                    index % 2 === 1 ? 'lg:order-1 lg:pr-6' : 'lg:pl-6'
-                  }`}
-                >
-                  <div>
-                    <p className="label-editorial text-stone mb-3">
-                      {product.origin}
-                    </p>
-                    <Link
-                      to={`/product/${product.slug}`}
-                      className="inline-block group"
-                    >
-                      <h3 className="font-serif font-light text-[clamp(30px,4vw,52px)] leading-[1.06] tracking-[-0.02em] text-crema group-hover:text-ember transition-colors duration-300">
-                        {product.name}
-                      </h3>
-                    </Link>
-
-                    <p className="mt-5 text-base sm:text-lg text-crema/75 font-light leading-relaxed max-w-xl">
-                      {product.description}
-                    </p>
-
-                    {/* Tasting Notes Line */}
-                    {product.tastingNotes && (
-                      <div className="mt-6 pt-5 hairline-t flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-stone">
-                        <span className="label-editorial text-[10px] text-bean">
-                          NOTES
+                  <article className="group w-full bg-white rounded-2xl p-4 border border-espresso/[0.07] hover:border-roast/25 hover:shadow-card transition-all duration-400 flex flex-col justify-between">
+                    <div>
+                      <Link
+                        to={`/product/${product.slug}`}
+                        onMouseEnter={() => setCursorMode('label', 'View')}
+                        onMouseLeave={resetCursor}
+                        className="relative block aspect-[4/3] rounded-xl overflow-hidden bg-paper"
+                      >
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          loading="lazy"
+                          className={`w-full h-full transition-transform duration-700 ease-editorial group-hover:scale-[1.05] ${
+                            product.isPackCutout
+                              ? 'object-contain p-6'
+                              : 'object-cover photo-grade'
+                          }`}
+                        />
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-semibold tracking-wider uppercase text-espresso">
+                          {product.weight}
                         </span>
-                        {product.tastingNotes.map((note, idx) => (
-                          <span key={note} className="text-crema/80">
-                            {note}
-                            {idx < product.tastingNotes.length - 1 ? ' ·' : ''}
+                        {product.accentNote && (
+                          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-roast text-[10px] font-semibold tracking-wider uppercase text-white">
+                            {product.accentNote}
                           </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                        )}
+                      </Link>
 
-                  {/* Price + Actions */}
-                  <div className="mt-8 pt-6 hairline-t flex flex-wrap items-center justify-between gap-6">
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-serif text-3xl sm:text-4xl font-light text-crema">
-                        {formatINR(product.price)}
-                      </span>
-                      <span className="label-editorial text-stone text-[11px]">
-                        / {product.weight} PACK
-                      </span>
+                      <div className="pt-5 px-1">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-bean">
+                          {product.origin}
+                        </p>
+                        <Link
+                          to={`/product/${product.slug}`}
+                          className="mt-1 block text-xl font-semibold tracking-[-0.02em] text-espresso group-hover:text-roast transition-colors"
+                        >
+                          {product.name}
+                        </Link>
+                        <p className="mt-2 text-sm text-stone leading-relaxed line-clamp-2">
+                          {product.description}
+                        </p>
+
+                        {product.tastingNotes && (
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {product.tastingNotes.slice(0, 3).map((note) => (
+                              <span
+                                key={note}
+                                className="px-2.5 py-1 rounded-full bg-crema border border-espresso/[0.06] text-[11px] font-medium text-espresso/75"
+                              >
+                                {note}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <div className="flex items-center gap-5">
+                    <div className="mt-6 pt-4 px-1 border-t border-espresso/[0.07] flex items-center justify-between gap-4">
+                      <div>
+                        <span className="text-xl font-semibold tracking-[-0.02em] text-espresso">
+                          {formatINR(product.price)}
+                        </span>
+                        <span className="text-xs text-stone ml-1.5">
+                          / {product.weight}
+                        </span>
+                      </div>
+
                       <EditorialButton
                         onClick={() => handleAdd(product)}
                         variant="ember"
+                        size="sm"
                         added={addedId === product.id}
                       >
                         Add to Cart
                       </EditorialButton>
-
-                      <Link
-                        to={`/product/${product.slug}`}
-                        className="group inline-flex items-center gap-2 label-editorial text-[11px] text-crema/80 hover:text-crema"
-                      >
-                        <span className="editorial-underline">Tasting Profile</span>
-                        <HairlineArrow className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                      </Link>
                     </div>
-                  </div>
-                </div>
-              </article>
-            ))}
+                  </article>
+                </StaggerCard>
+              ))}
+            </StaggerReveal>
           </motion.div>
         </AnimatePresence>
 
-        {/* Bottom CTA */}
-        <div className="pt-10 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <RevealUp
+          delay={0.12}
+          className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-8 border-t border-espresso/[0.08]"
+        >
           <p className="text-sm text-stone">
-            Roasted in small batches. Ground to order or sealed as whole beans.
+            Freshly roasted in small batches. Free shipping above ₹599 across
+            India.
           </p>
           <Link
-            to="/shop?category=Beans+%26+Powders"
-            className="group inline-flex items-center gap-2.5 label-editorial text-crema hover:text-ember transition-colors"
+            to="/shop"
+            className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-roast hover:text-espresso transition-colors"
           >
-            <span className="editorial-underline">View Full Coffee Archive</span>
-            <HairlineArrow className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <span className="editorial-underline">Shop All Products</span>
+            <HairlineArrow className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
-        </div>
+        </RevealUp>
       </div>
     </section>
   );

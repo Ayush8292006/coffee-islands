@@ -51,50 +51,48 @@ export function CartDrawer() {
           aria-modal="true"
           aria-label="Shopping cart"
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
             onClick={closeCart}
-            className="fixed inset-0 bg-espresso/60"
+            className="fixed inset-0 bg-espresso/55 backdrop-blur-[2px]"
           />
 
-          {/* Panel */}
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+            transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
             data-lenis-prevent
-            className="relative z-10 w-full max-w-[440px] h-full bg-paper text-espresso flex flex-col hairline-l"
+            className="relative z-10 w-full max-w-[440px] h-full bg-white text-espresso flex flex-col border-l border-black/10 shadow-elevated"
           >
             {/* Header */}
-            <div className="px-6 py-5 flex items-center justify-between hairline-b">
+            <div className="px-6 py-5 flex items-center justify-between border-b border-black/[0.08]">
               <div>
                 <p className="label-editorial text-stone text-[10px]">
-                  YOUR SELECTION
+                  YOUR BAG
                 </p>
-                <h2 className="font-serif text-2xl font-normal mt-0.5">
-                  Cart <span className="text-stone text-lg">({count})</span>
+                <h2 className="text-xl font-semibold tracking-[-0.02em] mt-0.5">
+                  Cart <span className="text-stone font-normal">({count})</span>
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={closeCart}
                 aria-label="Close cart"
-                className="w-11 h-11 flex items-center justify-center text-espresso hover:text-ember transition-colors"
+                className="w-10 h-10 rounded-full hover:bg-paper flex items-center justify-center text-espresso transition-colors"
               >
-                <X className="w-5 h-5" strokeWidth={1.4} />
+                <X className="w-5 h-5" strokeWidth={1.6} />
               </button>
             </div>
 
             {/* Free Shipping Progress */}
-            <div className="px-6 py-4 bg-crema/75 hairline-b">
+            <div className="px-6 py-4 bg-paper border-b border-black/[0.06]">
               <div className="flex items-center justify-between text-xs mb-2">
                 {freeShippingRemaining > 0 ? (
-                  <p className="text-espresso/90">
+                  <p className="text-espresso/85">
                     Add{' '}
                     <span className="font-semibold text-ember">
                       {formatINR(freeShippingRemaining)}
@@ -107,16 +105,16 @@ export function CartDrawer() {
                     Free shipping unlocked across India
                   </p>
                 )}
-                <span className="label-editorial text-[10px] text-stone">
+                <span className="text-[11px] font-semibold text-stone">
                   {Math.round(freeShippingProgress)}%
                 </span>
               </div>
-              <div className="w-full h-[2px] bg-stone/25 overflow-hidden">
+              <div className="w-full h-1.5 rounded-full bg-black/[0.08] overflow-hidden">
                 <motion.div
-                  className="h-full bg-ember"
+                  className="h-full bg-ember rounded-full"
                   initial={false}
                   animate={{ width: `${freeShippingProgress}%` }}
-                  transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+                  transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
                 />
               </div>
             </div>
@@ -125,50 +123,57 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-6 py-6">
               {checkedOut ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
-                  <p className="label-editorial text-ember">ORDER RECEIVED</p>
-                  <h3 className="font-serif text-3xl mt-3">
-                    Roasted fresh, <span className="italic">just for you.</span>
+                  <span className="px-3 py-1 rounded-full bg-paper label-editorial text-[10px] text-ember">
+                    ORDER RECEIVED
+                  </span>
+                  <h3 className="text-2xl font-semibold tracking-[-0.03em] mt-3">
+                    Roasted fresh,{' '}
+                    <span className="font-serif italic font-normal text-ember">
+                      just for you.
+                    </span>
                   </h3>
-                  <p className="text-sm text-espresso/75 mt-3 max-w-xs leading-relaxed">
-                    Thank you for exploring our prototype checkout. In production,
-                    your order would route directly to our Indian roastery.
+                  <p className="text-sm text-stone mt-3 max-w-xs leading-relaxed">
+                    Thank you for exploring the Coffee Island India redesign
+                    prototype.
                   </p>
                   <EditorialButton
                     to="/shop"
                     onClick={closeCart}
                     variant="espresso"
-                    className="mt-8"
+                    className="mt-7"
                   >
-                    Continue Exploring
+                    Continue Shopping
                   </EditorialButton>
                 </div>
               ) : items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
-                  <p className="label-editorial text-stone">EMPTY ROAST BAG</p>
-                  <h3 className="font-serif text-2xl mt-2">
+                  <p className="label-editorial text-stone text-[10px]">
+                    EMPTY BAG
+                  </p>
+                  <h3 className="text-2xl font-semibold tracking-[-0.02em] mt-2">
                     Your cup is waiting.
                   </h3>
-                  <p className="text-sm text-espresso/70 mt-2 max-w-[260px]">
-                    Explore our 75g Single Estate Arabica packs, Global Blends,
-                    and festive gift hampers.
+                  <p className="text-sm text-stone mt-2 max-w-[260px]">
+                    Explore 75g Single Estate Arabica packs, Global Blends, and
+                    festive gift hampers.
                   </p>
                   <EditorialButton
                     to="/shop"
                     onClick={closeCart}
-                    variant="ember"
+                    variant="espresso"
                     className="mt-7"
                   >
                     Explore Shop
                   </EditorialButton>
                 </div>
               ) : (
-                <ul className="divide-y divide-stone/25">
+                <ul className="divide-y divide-black/[0.07]">
                   {items.map((item) => (
                     <li key={item.key} className="py-5 first:pt-0 flex gap-4">
                       <Link
                         to={`/product/${item.slug}`}
                         onClick={closeCart}
-                        className="w-20 h-24 shrink-0 bg-crema overflow-hidden flex items-center justify-center rounded-[3px]"
+                        className="w-20 h-24 shrink-0 bg-paper overflow-hidden flex items-center justify-center rounded-lg border border-black/[0.06]"
                       >
                         <img
                           src={item.image}
@@ -186,7 +191,7 @@ export function CartDrawer() {
                           <Link
                             to={`/product/${item.slug}`}
                             onClick={closeCart}
-                            className="font-serif text-base leading-snug hover:text-ember transition-colors line-clamp-2"
+                            className="text-sm font-semibold leading-snug hover:text-ember transition-colors line-clamp-2"
                           >
                             {item.name}
                           </Link>
@@ -196,7 +201,7 @@ export function CartDrawer() {
                             aria-label={`Remove ${item.name}`}
                             className="p-1 text-stone hover:text-espresso transition-colors"
                           >
-                            <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            <Trash2 className="w-3.5 h-3.5" strokeWidth={1.6} />
                           </button>
                         </div>
 
@@ -206,29 +211,29 @@ export function CartDrawer() {
                         </p>
 
                         <div className="mt-3 flex items-center justify-between">
-                          <div className="inline-flex items-center border border-stone/35 rounded-[2px]">
+                          <div className="inline-flex items-center border border-black/12 rounded-full overflow-hidden">
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.key, -1)}
                               aria-label="Decrease quantity"
-                              className="w-8 h-8 flex items-center justify-center hover:bg-crema transition-colors"
+                              className="w-8 h-8 flex items-center justify-center hover:bg-paper transition-colors"
                             >
                               <Minus className="w-3 h-3" />
                             </button>
-                            <span className="w-8 text-center text-xs font-medium">
+                            <span className="w-7 text-center text-xs font-semibold">
                               {item.quantity}
                             </span>
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.key, 1)}
                               aria-label="Increase quantity"
-                              className="w-8 h-8 flex items-center justify-center hover:bg-crema transition-colors"
+                              className="w-8 h-8 flex items-center justify-center hover:bg-paper transition-colors"
                             >
                               <Plus className="w-3 h-3" />
                             </button>
                           </div>
 
-                          <p className="text-sm font-medium">
+                          <p className="text-sm font-semibold">
                             {formatINR(item.price * item.quantity)}
                           </p>
                         </div>
@@ -241,22 +246,21 @@ export function CartDrawer() {
 
             {/* Footer */}
             {items.length > 0 && !checkedOut && (
-              <div className="px-6 py-5 bg-crema/70 hairline-t">
+              <div className="px-6 py-5 bg-paper border-t border-black/[0.08]">
                 <div className="flex items-baseline justify-between mb-1">
-                  <span className="label-editorial text-stone text-[11px]">
+                  <span className="label-editorial text-stone text-[10px]">
                     SUBTOTAL
                   </span>
-                  <span className="font-serif text-2xl">
+                  <span className="text-2xl font-semibold tracking-[-0.02em]">
                     {formatINR(subtotal)}
                   </span>
                 </div>
                 <p className="text-xs text-stone mb-4">
-                  Taxes calculated at checkout. 15% off applied on eligible retail
-                  at checkout.
+                  15% retail discount &amp; taxes applied at checkout.
                 </p>
                 <EditorialButton
                   onClick={handleCheckout}
-                  variant="ember"
+                  variant="espresso"
                   size="lg"
                   className="w-full"
                 >
